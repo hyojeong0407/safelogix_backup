@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+.logistics-container {
+    @apply w-[1850px] max-w-[95vw] h-[900px] bg-slate-100 rounded-xl overflow-hidden shadow-xl grid;
+    grid-template-columns: 270px 1fr 560px;
+}
+
+.logistics-container.no-detail {
+    grid-template-columns: 270px 1fr;
+}
+
+.logistics-sidebar {
+    @apply bg-[#07122d] text-white p-6;
+}
+
+.logistics-logo {
+    @apply text-3xl font-bold mb-8;
+}
+
+.logistics-menu {
+    @apply flex flex-col gap-3;
+}
+
+.logistics-menu-item-logi,
+.logistics-menu-item-cctv,
+.logistics-btn-date,
+.logistics-btn-excel,
+.logistics-btn-scan {
+  @apply inline-flex items-center gap-2;
+}
+
+.logistics-close-btn {
+  @apply inline-flex items-center justify-center;
+}
+
+.logistics-menu-item-logi,
+.logistics-menu-item-cctv {
+    @apply h-11 rounded-md text-left px-4 text-white transition-colors duration-150 cursor-pointer;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.logistics-menu-item-logi:hover {
+    @apply bg-[#132651];
+}
+
+.logistics-menu-item-logi.active {
+    @apply bg-[#132651];
+}
+
+.logistics-menu-item-cctv:hover {
+    @apply bg-[#3a1b2c];
+}
+
+/* 가운데 */
+.logistics-main {
+    @apply bg-white border-r border-slate-200;
+}
+
+.logistics-main-header {
+    @apply bg-white h-14 flex items-center justify-between pt-6 pl-6 pr-6 mb-6;
+}
+
+.logistics-main-header h2 {
+    @apply text-[28px] font-bold text-slate-900 leading-tight;
+}
+
+.logistics-back-btn {
+    @apply ml-20 inline-flex items-center gap-2 h-9 px-3 rounded-md cursor-pointer border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors;
+}
+
+.logistics-main-actions {
+    @apply flex gap-2;
+}
+
+.date-filter-group {
+    @apply flex items-center gap-2 bg-slate-400 rounded-md px-3; 
+}
+
+.logistics-btn-date {
+    @apply h-10 px-4 rounded-md border border-slate-300 bg-white text-slate-700 text-base hover:bg-slate-50 transition-colors cursor-pointer;
+}
+
+.logistics-btn-excel {
+    @apply h-10 px-4 rounded-md bg-emerald-600 text-white text-base font-medium hover:bg-emerald-700 transition-colors cursor-pointer;
+}
+
+.logistics-btn-scan {
+    @apply h-10 px-4 rounded-md bg-blue-600 text-white text-base font-medium hover:bg-blue-700 transition-colors cursor-pointer;
+}
+
+.logistics-table-area {
+    @apply h-full border-slate-200 bg-slate-50 p-4;
+}
+
+.logistics-table-head,
+.logistics-table-row {
+    @apply grid items-center px-4;
+    grid-template-columns: 50px 140px 1fr 80px 90px 1fr;
+}
+
+.logistics-table-head {
+    @apply h-12 rounded-t-lg border border-white bg-slate-100 text-slate-600 text-[17px] font-semibold;
+    grid-template-columns: 50px 140px 1fr 80px 90px 1fr;
+}
+
+/* 우측 */
+.logistics-detail {
+    /* 전체 높이를 부모에 맞추고, 밖으로 나가는 것을 숨김 */
+    @apply bg-slate-50 flex flex-col h-full overflow-hidden;
+}
+
+.logistics-detail-header {
+    @apply h-11 flex items-center justify-between pt-4 pr-4 pl-4 mb-4 shrink-0;
+}
+
+.logistics-detail-header h3 {
+    @apply text-[24px] font-semibold text-slate-900;
+}
+
+.logistics-close-btn {
+    @apply w-8 h-8 rounded-md text-slate-500 hover:bg-slate-200 cursor-pointer;
+}
+
+.logistics-preview {
+    @apply bg-slate-200 py-4 shrink-0;
+}
+
+.original-preview {
+    @apply relative mx-4 h-95 rounded-md border border-dashed border-slate-300 bg-white flex items-center justify-center text-slate-400;
+}
+
+.preview-center {
+    @apply h-full flex flex-col items-center justify-center gap-3 text-slate-400;
+}
+
+.preview-zoom-btn {
+    @apply absolute right-2 bottom-2 w-6 h-6 rounded-full border border-slate-300 bg-white text-slate-600 inline-flex items-center justify-center;
+}
+
+/* --- 여기서부터 하단 레이아웃 고정 핵심 CSS --- */
+
+.form-container {
+    /* 남은 공간을 꽉 채우고(flex-1), 자식 요소 스크롤을 허용(min-h-0) */
+    @apply bg-white flex-1 flex flex-col min-h-0;
+}
+
+.logistics-ocr-msg {
+    /* 텍스트가 줄어들지 않도록(shrink-0) 고정 */
+    @apply mx-8 mt-4 text-sm text-blue-600 bg-blue-50 rounded-md px-4 py-3 shrink-0;
+}
+
+.logistics-form {
+    /* 폼 영역만 스크롤 되도록 설정 (flex-1, overflow-y-auto) */
+    @apply mx-8 mt-4 flex-1 overflow-y-auto pr-2 pb-6;
+}
+
+.logistics-form > label {
+    @apply block text-sm font-medium text-slate-700 mb-3;
+}
+
+.logistics-form input {
+    @apply mt-1 w-full h-12 rounded-md border border-slate-300 bg-white px-3 text-[17px] text-slate-900 outline-none;
+}
+
+.logistics-form input:focus {
+    @apply border-blue-500;
+}
+
+.logistics-form-row {
+    @apply grid grid-cols-[1fr_120px] gap-2;
+}
+
+.logistics-form-row label {
+    @apply block text-sm font-medium text-slate-700;
+}
+
+.logistics-form-row input {
+    @apply mt-1 w-full h-12 rounded-md border border-slate-300 bg-white px-3 text-[17px] text-slate-900 outline-none;
+}
+
+.logistics-form-row input:focus {
+    @apply border-blue-500;
+}
+
+.logistics-detail-actions {
+    /* 기존 mt-30을 제거하고, 상단 테두리를 준 뒤 영역이 찌그러지지 않게(shrink-0) 바닥에 고정 */
+    @apply p-4 px-8 border-t border-slate-200 bg-white flex justify-end gap-2 shrink-0;
+}
+
+.logistics-btn-cancel {
+    @apply h-11 px-5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer;
+}
+
+.logistics-btn-save {
+    @apply h-11 px-5 rounded-md bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors cursor-pointer;
+}
